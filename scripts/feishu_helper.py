@@ -168,8 +168,14 @@ def verify_bound_identity(
     identity: str,
     expected_user_open_id: str | None = None,
 ) -> dict:
-    """Verify via `lark-cli whoami` that active profile's appId and user openId match bound config."""
-    info = run_lark_json(["whoami"], retries=0, profile=profile, is_write=False)
+    """Verify via `lark-cli whoami --as <identity>` that active appId, identity, and user openId match bound config."""
+    info = run_lark_json(["whoami", "--as", identity], retries=0, profile=profile, is_write=False)
+    actual_identity = str(info.get("identity") or "").strip()
+    if actual_identity and actual_identity != identity:
+        raise RuntimeError(
+            f"当前 profile={profile or '(default)'} 生效身份 identity={actual_identity!r} "
+            f"与期望写身份 {identity!r} 不一致，已中止写操作。"
+        )
     actual_app_id = str(info.get("appId") or "").strip()
     if expected_app_id and actual_app_id != expected_app_id:
         raise RuntimeError(
@@ -534,14 +540,19 @@ def allowed_write_fields(cfg: dict, allow_mapped: bool = False) -> set[str]:
     return review_fields or {"完整问答稿", "面试复盘"}
 
 
+def extract_urls(text: str) -> set[str]:
+    return {u.rstrip(".,;:!?") for u in ANY_URL_RE.findall(text)}
+
+
 def field_value_matches(expected: object, actual: object) -> bool:
     if actual is None:
         return False
     exp_text = expected if isinstance(expected, str) else json.dumps(expected, ensure_ascii=False)
     act_text = actual if isinstance(actual, str) else json.dumps(actual, ensure_ascii=False)
-    exp_urls = ANY_URL_RE.findall(exp_text)
+    exp_urls = extract_urls(exp_text)
     if exp_urls:
-        return all(url in act_text for url in exp_urls)
+        act_urls = extract_urls(act_text)
+        return exp_urls.issubset(act_urls)
     return actual == expected or act_text.strip() == exp_text.strip()
 
 

@@ -2,7 +2,7 @@
 
 > **把面试逐字稿变成可直接复盘和开口练习的双稿笔记**——原貌时间线留档 + 逐题参考答法 + 可选一键同步飞书云文档与求职多维表格。
 
-`v1.3.0` · `Python 3.9+ 纯标准库零依赖` · `Agent Skills 开放规范` · `MIT License`
+`v1.3.1` · `Python 3.9+ 纯标准库零依赖` · `Agent Skills 开放规范` · `MIT License`
 
 ---
 
@@ -76,7 +76,7 @@ git clone https://github.com/YeagerZhao/feishu-interview-retro.git
 **示例 A｜纯本地免配置复盘**
 ```text
 请用 feishu-interview-retro 复盘这场面试：
-- 逐字稿：examples/sample_transcript_cli.txt
+- 逐字稿：使用本 Skill 随附的逐字稿样例（或替换为你的本地逐字稿 TXT 路径）
 - 岗位：星辰科技 AI应用开发工程师 技术二面
 ```
 
@@ -134,7 +134,7 @@ python scripts/feishu_helper.py search-base --config .interview-retro-feishu.jso
 ## 常见疑问（FAQ）
 
 - **没有飞书能用吗？**
-  完全可以。纯本地 TXT 模式零配置、零外部依赖，只需 Python 3.9+ 即可跑通完整问答稿、独立复盘与自动化校验。
+  完全可以。纯本地 TXT 模式零配置、零外部依赖：Python 3.9+ 脚本负责问答稿初始化与结构双校验，AI Agent 负责结合原话完成专名校订与撰写独立复盘。
 - **支持哪些 AI Agent 客户端？**
   遵循开放 [`agentskills.io`](https://agentskills.io) 规范，支持所有兼容 `SKILL.md` 的 AI Agent 客户端（已在 Windows + Antigravity 环境下基于 `@larksuite/cli v1.0.100` 完成多场真实面试的本地 TXT、妙记拉取、求职表查询/补列与云文档回填验证）。
 - **个人隐私数据会被上传到 Git 吗？**
@@ -147,7 +147,7 @@ python scripts/feishu_helper.py search-base --config .interview-retro-feishu.jso
 
 ```text
 feishu-interview-retro/
-├── SKILL.md                           # Skill 主指令（v1.3.0，最小权限、三阶段门禁与中途播报）
+├── SKILL.md                           # Skill 主指令（v1.3.1，最小权限、三阶段门禁与中途播报）
 ├── references/
 │   ├── setup.md                       # 最小 --scope 权限矩阵、独立 Profile、工作区路径与飞书操作指南
 │   ├── review.md                      # 复盘文档格式规范与结构/内容双验收标准
@@ -160,7 +160,7 @@ feishu-interview-retro/
 │   ├── sample_qa.md                   # 完整问答稿成品示例
 │   └── sample_review.md               # 独立面试复盘成品示例
 ├── tests/
-│   └── test_prepare_transcript.py     # 33 项单元测试与回归测试
+│   └── test_prepare_transcript.py     # 单元测试与回归测试
 ├── .gitignore
 ├── LICENSE
 └── README.md

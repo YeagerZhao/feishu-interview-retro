@@ -755,6 +755,39 @@ class TestFeishuHelper(unittest.TestCase):
             out = fh.readback_record("bas1", "tbl1", "rec_TARGET", expected_fields, "user", "prof1")
             self.assertTrue(out["verified"])
 
+    def test_readback_rejects_url_prefix_substring_match(self) -> None:
+        expected_fields = {"完整问答稿": "[问答稿](https://example.feishu.cn/docx/abc)"}
+        prefix_collision_res = {
+            "ok": True,
+            "data": {
+                "fields": ["完整问答稿"],
+                "data": [["[问答稿](https://example.feishu.cn/docx/abcd)"]],
+                "record_id_list": ["rec_TARGET"],
+            },
+        }
+        with mock.patch.object(fh, "run_lark_json", return_value=prefix_collision_res):
+            with self.assertRaises(RuntimeError):
+                fh.readback_record("bas1", "tbl1", "rec_TARGET", expected_fields, "user", "prof1")
+
+    def test_verify_bound_identity_passes_as_flag_and_checks_returned_identity(self) -> None:
+        with mock.patch.object(
+            fh,
+            "run_lark_json",
+            return_value={"appId": "cli_expected", "identity": "user", "onBehalfOf": {"openId": "ou_expected"}},
+        ) as mock_run:
+            fh.verify_bound_identity("interview-retro", "cli_expected", "user", "ou_expected")
+            args_passed, kwargs_passed = mock_run.call_args
+            self.assertEqual(args_passed[0], ["whoami", "--as", "user"])
+            self.assertEqual(kwargs_passed["profile"], "interview-retro")
+
+        with mock.patch.object(
+            fh,
+            "run_lark_json",
+            return_value={"appId": "cli_expected", "identity": "bot"},
+        ):
+            with self.assertRaises(RuntimeError):
+                fh.verify_bound_identity("interview-retro", "cli_expected", "user", "ou_expected")
+
     def test_extract_jd_doc_links_ignores_review_columns_and_keeps_record_id(self) -> None:
         records = [
             {

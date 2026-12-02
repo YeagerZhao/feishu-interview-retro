@@ -3,7 +3,7 @@ name: feishu-interview-retro
 description: 跨 Agent 通用的面试逐字稿整理与结构化复盘 Skill（Feishu Minutes & TXT interview transcript, retrospective, and optional Feishu Base/Docs sync）。支持本地 TXT 零配置或 lark-cli 拉取飞书妙记，按时间保真生成完整问答稿与独立复盘，并可按最小权限绑定飞书求职多维表格、按需补列及回写复盘云文档。用于已结束的面试复盘与求职资料归档；业务会议与技术分享不适用。
 license: MIT
 metadata:
-  version: "1.3.0"
+  version: "1.3.1"
   runtime: "Python 3.9+ (stdlib only); optional @larksuite/cli for Feishu integration"
 ---
 
