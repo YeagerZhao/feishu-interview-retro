@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+.interview-retro-feishu.json
+.feishu-helper-tmp/
+面试复盘/
+*.png
+*.tmp
